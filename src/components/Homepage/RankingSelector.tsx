@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router"
 import { useContext, useMemo } from "react"
+import type { RankingSearch } from "@/app/_home/$school/$year/$id"
 import MobileContext from "@/contexts/MobileContext"
 import { phaseGroupLabel } from "@/utils/phase"
 import type { PhaseLink } from "@/utils/types/data/phase"
@@ -11,6 +12,10 @@ type Props = {
   phases: PhaseLink[]
   school: School
   year: number
+  /** hides the summary, used when rendered inside the ranking page switcher */
+  compact?: boolean
+  /** search params forwarded to the ranking links (e.g. selected course) */
+  search?: RankingSearch
 }
 
 type Language = "IT" | "EN"
@@ -96,7 +101,13 @@ function groupPhases(phases: PhaseLink[], lang: Language): PhaseGroup[] {
   return result
 }
 
-export function RankingSelector({ phases, school, year }: Props) {
+export function RankingSelector({
+  phases,
+  school,
+  year,
+  compact,
+  search,
+}: Props) {
   const { isMobile } = useContext(MobileContext)
   const columnsData = useMemo(() => {
     return LANGUAGES.map((config) => ({
@@ -116,35 +127,38 @@ export function RankingSelector({ phases, school, year }: Props) {
             groups={groups}
             school={school}
             year={year}
+            search={search}
           />
         ))}
       </div>
 
       {/* Summary */}
-      <div className="flex gap-4 text-slate-400 text-xs max-sm:flex-col sm:gap-1">
-        <p className="text-slate-400">
-          {phases.length} graduatorie disponibili in totale.{" "}
-        </p>
-        <Tooltip delayDuration={100} useTouch={true}>
-          <TooltipTrigger className="select-none rounded-xl border-dashed underline max-sm:border max-sm:py-3 dark:border-slate-600">
-            Perché non trovo una graduatoria?
-          </TooltipTrigger>
-          <TooltipContent
-            side={isMobile ? "top" : "bottom"}
-            className="select-none bg-slate-300 dark:bg-slate-800 dark:text-slate-300"
-          >
-            <p className="max-w-[80vw] sm:max-w-120">
-              Il Politecnico ha cambiato negli anni le modalità di pubblicazione
-              delle graduatorie, oltre a eliminare molto rapidamente i file
-              grezzi dai server pubblici, rendendo malfunzionante il nostro
-              script di scraping e parsing. <br /> Durante i processi (lenti) di
-              riscrittura/manutenzione dello script, alcune di queste
-              graduatorie sono andate perse o mai individuate perché già
-              eliminate.
-            </p>
-          </TooltipContent>
-        </Tooltip>
-      </div>
+      {!compact && (
+        <div className="flex gap-4 text-slate-400 text-xs max-sm:flex-col sm:gap-1">
+          <p className="text-slate-400">
+            {phases.length} graduatorie disponibili in totale.{" "}
+          </p>
+          <Tooltip delayDuration={100} useTouch={true}>
+            <TooltipTrigger className="select-none rounded-xl border-dashed underline max-sm:border max-sm:py-3 dark:border-slate-600">
+              Perché non trovo una graduatoria?
+            </TooltipTrigger>
+            <TooltipContent
+              side={isMobile ? "top" : "bottom"}
+              className="select-none bg-slate-300 dark:bg-slate-800 dark:text-slate-300"
+            >
+              <p className="max-w-[80vw] sm:max-w-120">
+                Il Politecnico ha cambiato negli anni le modalità di
+                pubblicazione delle graduatorie, oltre a eliminare molto
+                rapidamente i file grezzi dai server pubblici, rendendo
+                malfunzionante il nostro script di scraping e parsing. <br />{" "}
+                Durante i processi (lenti) di riscrittura/manutenzione dello
+                script, alcune di queste graduatorie sono andate perse o mai
+                individuate perché già eliminate.
+              </p>
+            </TooltipContent>
+          </Tooltip>
+        </div>
+      )}
     </div>
   )
 }
@@ -154,11 +168,13 @@ function LanguageColumn({
   groups,
   school,
   year,
+  search,
 }: {
   config: LanguageConfig
   groups: PhaseGroup[]
   school: School
   year: number
+  search?: RankingSearch
 }) {
   return (
     <div className="overflow-hidden rounded-xl border-2 border-slate-200 bg-transparent dark:border-slate-700">
@@ -188,7 +204,12 @@ function LanguageColumn({
             </div>
 
             {/* Rankings rows - normal first, then extra-EU */}
-            <PhaseRankings group={group} school={school} year={year} />
+            <PhaseRankings
+              group={group}
+              school={school}
+              year={year}
+              search={search}
+            />
           </div>
         ))}
         {groups.length === 0 && (
@@ -205,10 +226,12 @@ function PhaseRankings({
   group,
   school,
   year,
+  search,
 }: {
   group: PhaseGroup
   school: School
   year: number
+  search?: RankingSearch
 }) {
   const normalPhases = group.secondaries
     .filter((s) => s.normal)
@@ -227,7 +250,10 @@ function PhaseRankings({
               key={phase.id}
               to="/$school/$year/$id"
               params={{ school, year, id: phase.id }}
+              search={search}
+              activeProps={{ "aria-current": "page" }}
               className={cn(
+                ACTIVE_LINK_CLASS,
                 "rounded-lg border border-slate-300 px-3 py-1.5 text-center font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:no-underline dark:border-transparent dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700/80"
               )}
             >
@@ -251,7 +277,10 @@ function PhaseRankings({
                 key={phase.id}
                 to="/$school/$year/$id"
                 params={{ school, year, id: phase.id }}
+                search={search}
+                activeProps={{ "aria-current": "page" }}
                 className={cn(
+                  ACTIVE_LINK_CLASS,
                   "rounded-lg border border-slate-300 px-3 py-1.5 text-center font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:no-underline dark:border-transparent dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700/80"
                 )}
               >
@@ -264,6 +293,11 @@ function PhaseRankings({
     </div>
   )
 }
+
+// highlights the ranking currently open (ranking page switcher);
+// TanStack Router sets data-status="active" on the matching Link
+const ACTIVE_LINK_CLASS =
+  "data-[status=active]:pointer-events-none data-[status=active]:border-slate-900 data-[status=active]:bg-slate-900 data-[status=active]:text-white dark:data-[status=active]:border-slate-100 dark:data-[status=active]:bg-slate-100 dark:data-[status=active]:text-slate-900"
 
 function getRankingLabel(phase: PhaseLink) {
   if (phase.secondary === 0) {
