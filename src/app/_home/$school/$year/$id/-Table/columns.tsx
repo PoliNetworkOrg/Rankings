@@ -173,13 +173,13 @@ export function getColumns(
       columns:
         rows.length > 0
           ? Object.keys(rows[0].ofa).map((k) => ({
-            header: k,
-            accessorFn: (row) => row.ofa[k],
-            cell: ({ getValue }) => {
-              const value = getValue()
-              return Formatter.displayBool(value)
-            },
-          }))
+              header: k,
+              accessorFn: (row) => row.ofa[k],
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return Formatter.displayBool(value)
+              },
+            }))
           : [],
     },
     {
@@ -188,13 +188,13 @@ export function getColumns(
       columns:
         rows.length > 0 && rows[0].sectionsResults
           ? Object.keys(rows[0].sectionsResults).map((k) => ({
-            header: k,
-            accessorFn: (row) => row.sectionsResults?.[k],
-            cell: ({ getValue }) => {
-              const value = getValue()
-              return Formatter.displayScore(value)
-            },
-          }))
+              header: k,
+              accessorFn: (row) => row.sectionsResults?.[k],
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return Formatter.displayScore(value)
+              },
+            }))
           : [],
     },
     {
