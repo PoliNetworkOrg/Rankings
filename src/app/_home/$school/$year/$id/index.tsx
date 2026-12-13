@@ -111,6 +111,24 @@ function getCoursesMap(
   return map
 }
 
+function getCsvFilename(
+  ranking: NewRanking,
+  course: string | null,
+  location: string | null
+): string {
+  return [
+    ranking.school,
+    ranking.year,
+    ranking.phase.stripped,
+    course,
+    location,
+  ]
+    .filter((part) => part !== null && part !== "")
+    .join("_")
+    .replace(/[^\p{L}\p{N}_-]+/gu, "-")
+    .toLowerCase()
+}
+
 export const Route = createFileRoute("/_home/$school/$year/$id/")({
   params: {
     parse: ({ school, year, id }) => {
@@ -231,8 +249,7 @@ function Component({ ranking }: { ranking: NewRanking }) {
       <Table
         school={ranking.school}
         table={table}
-        // csvFilename={`${selectedCourse}_${selectedLocation ?? "0"}`}
-        csvFilename={`beta`}
+        csvFilename={getCsvFilename(ranking, selectedCourse, selectedLocation)}
       />
     </Page>
   )
