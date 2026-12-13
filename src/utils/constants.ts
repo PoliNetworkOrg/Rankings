@@ -2,7 +2,7 @@ export const LINKS = {
   polinetworkMain: "https://polinetwork.org",
   githubSource: {
     web: "https://github.com/PoliNetworkOrg/Rankings",
-    dati: "https://github.com/PoliNetworkOrg/rankings-dati",
+    dati: "https://github.com/PoliNetworkOrg/rankings-data",
     script: "https://github.com/PoliNetworkOrg/rankings-backend-go",
   },
   issuesUrl: "https://github.com/PoliNetworkOrg/Rankings/issues",
