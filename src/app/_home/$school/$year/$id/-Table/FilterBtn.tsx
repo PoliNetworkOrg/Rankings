@@ -39,6 +39,9 @@ export function FilterBtn<TData, TValue>({
   title,
   options,
 }: Props<TData, TValue>) {
+  "use no memo"
+  // react-compiler is not compatible at the moment, it causes UI to not rerender
+  // when table/filter state changes
   const [open, setOpen] = useState<boolean>(false)
   const facets = column.getFacetedUniqueValues()
   const selectedValues = new Set(column?.getFilterValue() as string[])

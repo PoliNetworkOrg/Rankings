@@ -29,6 +29,19 @@ export const enrollStatusOpts: FilterOption<string>[] = [
   },
 ]
 
+export const OFA_COLUMN_PREFIX = "ofa_"
+
+function boolFilterFn(
+  row: Row<StudentTableRow>,
+  id: string,
+  filter: string[] | undefined
+): boolean {
+  if (!filter || filter.length === 0) return true
+  const boolVal: boolean | undefined = row.getValue(id)
+  if (boolVal === undefined) return false
+  return filter.includes(Formatter.displayBool(boolVal).toLowerCase())
+}
+
 // biome-ignore lint/complexity/noStaticOnlyClass: TODO I want it this way for now
 class Formatter {
   static displayString(value?: string): string {
@@ -124,13 +137,7 @@ export function getColumns(
             const str = Formatter.displayBool(value)
             return Formatter.displayOption(str, enrollAllowedOpts)
           },
-          filterFn: (row, id, filter) => {
-            const boolVal: boolean | undefined = row.getValue(id)
-            if (!filter || filter.length === 0) return true
-            if (boolVal === undefined) return false
-            const value = Formatter.displayBool(boolVal).toLowerCase()
-            return filter.includes(value.toLowerCase())
-          },
+          filterFn: boolFilterFn,
         },
         // {
         //   accessorKey: "enrollStatus",
@@ -173,8 +180,10 @@ export function getColumns(
       columns:
         rows.length > 0
           ? Object.keys(rows[0].ofa).map((k) => ({
+              id: `${OFA_COLUMN_PREFIX}${k}`,
               header: k,
               accessorFn: (row) => row.ofa[k],
+              filterFn: boolFilterFn,
               cell: ({ getValue }) => {
                 const value = getValue()
                 return Formatter.displayBool(value)
