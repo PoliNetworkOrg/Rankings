@@ -114,7 +114,7 @@ export function Toolbar({ has, onCsvClick, table }: Props) {
           onClick={onCsvClick}
         >
           <MdDownload size={20} />
-          <span className="max-sm:hidden">Scarica CSV</span>
+          <span className="max-sm:sr-only">Scarica CSV</span>
         </Button>
       </div>
     </div>
