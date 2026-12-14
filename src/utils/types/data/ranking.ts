@@ -42,3 +42,9 @@ export type IndexEntry = {
 }
 
 export type BySchoolYearIndex = Record<School, Record<number, IndexEntry[]>>
+
+/** search params of the ranking page: selected course/location */
+export type RankingSearch = {
+  course?: string
+  location?: string
+}

@@ -19,6 +19,7 @@ import { getActiveQueries } from "@/utils/queries"
 import type {
   NewRanking,
   NewStudentResultCourse,
+  RankingSearch,
   StudentTableRow,
 } from "@/utils/types/data/ranking"
 import { isSchool } from "@/utils/types/data/school"
@@ -83,11 +84,6 @@ function resolveLocation(
     ? locations.find((l) => l === location.toLowerCase())
     : undefined
   return found ?? locations[0]
-}
-
-export type RankingSearch = {
-  course?: string
-  location?: string
 }
 
 function getCoursesMap(

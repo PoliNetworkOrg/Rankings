@@ -10,8 +10,8 @@ import {
 } from "@/components/ui/popover"
 import { useQueries } from "@/hooks/use-queries"
 import type { PhaseLink } from "@/utils/types/data/phase"
+import type { RankingSearch } from "@/utils/types/data/ranking"
 import type { School } from "@/utils/types/data/school"
-import type { RankingSearch } from "."
 
 type Props = {
   school: School
