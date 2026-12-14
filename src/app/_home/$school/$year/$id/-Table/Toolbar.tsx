@@ -6,11 +6,10 @@ import { Removable } from "@/components/custom-ui/Removable"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useStudentId } from "@/hooks/use-student-id"
-// import { FilterBtn } from "./FilterBtn";
-// import { enrollStatusOpts, enrollAllowedOpts } from "./columns";
-// import StudentResult from "@/utils/types/data/parsed/Ranking/StudentResult";
 import { sha256 } from "@/utils/strings/crypto"
 import type { StudentTableRow } from "@/utils/types/data/ranking"
+import { enrollAllowedOpts, OFA_COLUMN_PREFIX } from "./columns"
+import { FilterBtn } from "./FilterBtn"
 
 type Props = {
   has: Record<keyof StudentTableRow, boolean>
@@ -19,9 +18,14 @@ type Props = {
 }
 
 export function Toolbar({ has, onCsvClick, table }: Props) {
+  "use no memo"
+  // react-compiler is not compatible at the moment, it causes UI to not rerender
+  // when table/filter state changes
   const idCol = table.getColumn("id")
-  // const enrollStatusCol = table.getColumn("enrollStatus");
-  // const enrollAllowedCol = table.getColumn("enrollAllowed");
+  const canEnrollCol = table.getColumn("canEnroll")
+  const ofaCols = table
+    .getAllLeafColumns()
+    .filter((c) => c.id.startsWith(OFA_COLUMN_PREFIX))
 
   const [savedId] = useStudentId()
   const [matricolaFilter, setMatricolaFilter] = useState<string>("")
@@ -107,6 +111,24 @@ export function Toolbar({ has, onCsvClick, table }: Props) {
           )}
         </div>
       )}
+      <div className="flex flex-wrap justify-start gap-4">
+        {has.canEnroll && canEnrollCol && (
+          <FilterBtn
+            column={canEnrollCol}
+            title="Immatricolabile"
+            options={enrollAllowedOpts}
+          />
+        )}
+        {has.ofa &&
+          ofaCols.map((col) => (
+            <FilterBtn
+              key={col.id}
+              column={col}
+              title={`OFA ${col.id.slice(OFA_COLUMN_PREFIX.length)}`}
+              options={enrollAllowedOpts}
+            />
+          ))}
+      </div>
       <div className="flex flex-1 justify-end">
         <Button
           variant="outline"
@@ -120,20 +142,3 @@ export function Toolbar({ has, onCsvClick, table }: Props) {
     </div>
   )
 }
-
-// <div className="flex flex-1 justify-start gap-6 max-xs:flex-wrap">
-//   {has.enrollAllowed && enrollAllowedCol && (
-//     <FilterBtn
-//       column={enrollAllowedCol}
-//       title="Immatricolabile"
-//       options={enrollAllowedOpts}
-//     />
-//   )}
-//   {has.enrollStatus && enrollStatusCol && (
-//     <FilterBtn
-//       column={enrollStatusCol}
-//       title="Stato"
-//       options={enrollStatusOpts}
-//     />
-//   )}
-// </div>

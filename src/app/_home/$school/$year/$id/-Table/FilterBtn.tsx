@@ -39,6 +39,9 @@ export function FilterBtn<TData, TValue>({
   title,
   options,
 }: Props<TData, TValue>) {
+  "use no memo"
+  // react-compiler is not compatible at the moment, it causes UI to not rerender
+  // when table/filter state changes
   const [open, setOpen] = useState<boolean>(false)
   const facets = column.getFacetedUniqueValues()
   const selectedValues = new Set(column?.getFilterValue() as string[])
@@ -61,7 +64,14 @@ export function FilterBtn<TData, TValue>({
     column?.setFilterValue(filterValues.length ? filterValues : undefined) // update table
   }
 
-  return facets.size >= 2 ? (
+  // single remaining value (e.g. after other filters): show it as a label,
+  // unless this column is filtered, so the filter can still be cleared
+  const singleOption =
+    facets.size === 1
+      ? options.find((o) => o.originalValue === Array.from(facets.keys())[0])
+      : undefined
+
+  return facets.size >= 2 || column.getIsFiltered() ? (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
@@ -168,9 +178,7 @@ export function FilterBtn<TData, TValue>({
         orientation="vertical"
         className="mx-2 h-4 bg-slate-400 dark:bg-slate-600"
       />
-      {facets.size === 1 && Array.from(facets.keys())[0]
-        ? options[0].label
-        : "N/A"}
+      {singleOption?.label ?? "N/A"}
     </Removable>
   )
 }
