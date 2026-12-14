@@ -14,8 +14,6 @@ export const LINKS = {
   issuesUrl: "https://github.com/PoliNetworkOrg/Rankings/issues",
   dataRepoUrlRaw:
     "https://raw.githubusercontent.com/PoliNetworkOrg/rankings-data",
-  dataRepoUrl: "https://github.com/PoliNetworkOrg/rankings-data",
-  githubPreviewDomain: "polinetworkorg.github.io",
 } as const
 
 export const DATA_SOURCE = { github: "github", local: "local" } as const
