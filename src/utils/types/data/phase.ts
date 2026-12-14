@@ -1,5 +1,3 @@
-import type CustomMap from "@/utils/CustomMap"
-
 export type Phase = {
   raw: string
   stripped: string
@@ -10,4 +8,3 @@ export type Phase = {
 }
 
 export type PhaseLink = Phase & { id: string }
-export type PhaseGroups = CustomMap<number, PhaseLink[]>

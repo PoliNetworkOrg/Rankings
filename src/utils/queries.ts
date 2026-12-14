@@ -61,7 +61,6 @@ export const queryFactory = (opts: QueryFactoryOpts) => ({
       queryKey: ["ranking", id, ...defaultQueryKeys(opts)],
       queryFn: async () => {
         const res = await fetch(getDataUrl(`/output/rankings/${id}.json`, opts))
-        // const res = await fetch(getDataUrl(`/output/rankings/${id}.json`))
         if (res.status === 404) throw new NotFoundError()
         if (!res.ok) throw new FetchError()
         return res.json() as Promise<NewRanking>

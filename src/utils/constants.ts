@@ -14,14 +14,7 @@ export const LINKS = {
   issuesUrl: "https://github.com/PoliNetworkOrg/Rankings/issues",
   dataRepoUrlRaw:
     "https://raw.githubusercontent.com/PoliNetworkOrg/rankings-data",
-  dataRepoUrl: "https://github.com/PoliNetworkOrg/rankings-data",
-  githubPreviewDomain: "polinetworkorg.github.io",
 } as const
-
-export enum DATA_REF {
-  STABLE = "stable",
-  MAIN = "main",
-}
 
 export const DATA_SOURCE = { github: "github", local: "local" } as const
 
@@ -33,9 +26,6 @@ export const SCHOOLS = [
 ] as const
 
 export const ALERT_LEVELS = ["error", "warning", "success", "info"] as const
-
-export const ABS_ORDER = "absorder" as const
-export const NO_GROUP = "__no_group__"
 
 export const SALT = "saltPoliNetwork" as const
 

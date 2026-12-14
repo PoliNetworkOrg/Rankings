@@ -3,13 +3,7 @@
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "ignoreUnknown": false,
-    "includes": [
-      "**",
-      "!**/src/components/ui",
-      "!**/src/utils/data",
-      "!**/routeTree.gen.ts",
-      "!**/-old-components/"
-    ]
+    "includes": ["**", "!**/src/components/ui", "!**/routeTree.gen.ts"]
   },
   "formatter": {
     "enabled": true,
