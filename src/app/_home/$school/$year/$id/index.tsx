@@ -4,7 +4,7 @@ import {
   ErrorComponent,
   redirect,
 } from "@tanstack/react-router"
-import { useContext, useMemo, useState } from "react"
+import { useContext, useMemo } from "react"
 import { queryClient } from "@/app/__root"
 import Alert from "@/components/custom-ui/Alert"
 import Page from "@/components/custom-ui/Page.tsx"
@@ -19,11 +19,13 @@ import { getActiveQueries } from "@/utils/queries"
 import type {
   NewRanking,
   NewStudentResultCourse,
+  RankingSearch,
   StudentTableRow,
 } from "@/utils/types/data/ranking"
 import { isSchool } from "@/utils/types/data/school"
 import { CourseCombobox } from "./-course-combobox"
 import LocationsSelect from "./-location-select"
+import { RankingSwitcher } from "./-ranking-switcher"
 import Table from "./-Table"
 
 function getBestCourse(
@@ -73,28 +75,15 @@ function filterByCourse(
     .sort((a, b) => a.course.position - b.course.position)
 }
 
-function isSelectedLocationValid(
+function resolveLocation(
   locations: string[],
-  selectedLocation: string
-): boolean {
-  if (locations.length === 0) return false
-  const foundLocation = locations.find(
-    (cil) => cil.toLowerCase() === selectedLocation.toLowerCase()
-  )
-
-  return !!foundLocation
-}
-
-function fallbackSelectedLocation(
-  locations: string[],
-  selectedLocation: string | null
+  location: string | undefined
 ): string | null {
-  if (selectedLocation) {
-    const valid = isSelectedLocationValid(locations, selectedLocation)
-    if (valid) return null
-  }
-
-  return locations[0]
+  if (locations.length === 0) return null
+  const found = location
+    ? locations.find((l) => l === location.toLowerCase())
+    : undefined
+  return found ?? locations[0]
 }
 
 function getCoursesMap(
@@ -145,6 +134,16 @@ export const Route = createFileRoute("/_home/$school/$year/$id/")({
       return { school, year: yearInt, id }
     },
   },
+  validateSearch: (search: Record<string, unknown>): RankingSearch => ({
+    course:
+      typeof search.course === "string" && search.course
+        ? search.course
+        : undefined,
+    location:
+      typeof search.location === "string" && search.location
+        ? search.location
+        : undefined,
+  }),
   loader: ({ params }) => {
     const state = useSettingsStore.getState()
     const queries = getActiveQueries(state)
@@ -174,45 +173,53 @@ function RouteComponent() {
         <Alert level="error">{error.message}</Alert>
       </Page>
     )
-  return <Component ranking={ranking} />
+  // key resets course/location/table state when switching ranking
+  return <Component key={ranking.id} ranking={ranking} />
 }
 
 function Component({ ranking }: { ranking: NewRanking }) {
   const { isMobile } = useContext(MobileContext)
 
-  const courses = getCoursesMap(ranking.courses)
-  const [selectedCourse, setSelectedCourse] = useState<string | null>(null)
+  const search = Route.useSearch()
+  const navigate = Route.useNavigate()
 
+  // course/location live in the URL so they are kept when switching ranking;
+  // values not available in this ranking are ignored
+  const courses = getCoursesMap(ranking.courses)
+  const searchCourse = search.course?.toLowerCase()
+  const selectedCourse =
+    searchCourse && courses.has(searchCourse) ? searchCourse : null
   const courseLocations = selectedCourse ? courses.get(selectedCourse) : null
-  const [selectedLocation, setSelectedLocation] = useState<string | null>(null)
+  const selectedLocation = courseLocations
+    ? resolveLocation(courseLocations, search.location)
+    : null
+
+  function updateSearch(course: string | null, location: string | null): void {
+    navigate({
+      search: {
+        course: course ?? undefined,
+        location: location ?? undefined,
+      },
+      replace: true,
+      resetScroll: false,
+    })
+  }
 
   function handleCourseChange(value: string | null): void {
-    setSelectedCourse(value)
     if (!value) {
-      setSelectedLocation(null)
+      updateSearch(null, null)
       return
     }
-
-    const courseLocations = courses.get(value)
-    if (courseLocations) {
-      const fallback = fallbackSelectedLocation(
-        courseLocations,
-        selectedLocation
-      )
-      if (fallback) setSelectedLocation(fallback)
-      // updateAvailablePhases()
-    }
+    // keep the current location if the new course has it too
+    const locations = courses.get(value) ?? []
+    updateSearch(
+      value,
+      resolveLocation(locations, selectedLocation ?? undefined)
+    )
   }
-  //
-  function handleLocationChange(value: string): void {
-    if (!courseLocations || courseLocations.length === 0) {
-      setSelectedLocation(null)
-      return
-    }
 
-    setSelectedLocation(value)
-    const fallback = fallbackSelectedLocation(courseLocations, value)
-    if (fallback) setSelectedLocation(fallback)
+  function handleLocationChange(value: string): void {
+    updateSearch(selectedCourse, value)
   }
 
   const table: StudentTableRow[] = useMemo(() => {
@@ -231,7 +238,16 @@ function Component({ ranking }: { ranking: NewRanking }) {
           isMobile ? "flex-col overflow-y-auto overflow-x-hidden" : ""
         }`}
       >
-        <PathBreadcrumb />
+        <div className="flex w-full items-center gap-4 max-sm:flex-col max-sm:items-start">
+          <div className="flex-1">
+            <PathBreadcrumb />
+          </div>
+          <RankingSwitcher
+            school={ranking.school}
+            year={ranking.year}
+            search={search}
+          />
+        </div>
         <div className="flex w-full gap-4 max-sm:flex-col sm:items-center">
           <div className="flex flex-1 gap-8 max-md:flex-col max-md:gap-4">
             <CourseCombobox
