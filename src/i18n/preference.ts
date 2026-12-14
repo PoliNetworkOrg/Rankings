@@ -28,7 +28,11 @@ export function savedLocale(): Locale | undefined {
  * lists none of them (German, Chinese…) reads the English site more easily than the Italian one.
  */
 export function browserLocale(): Locale {
-  for (const tag of navigator.languages ?? [navigator.language]) {
+  // Some privacy-minded browsers list no languages at all
+  const tags = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language]
+  for (const tag of tags) {
     const base = tag.toLowerCase().split("-")[0]
     if (isLocale(base)) return base
   }

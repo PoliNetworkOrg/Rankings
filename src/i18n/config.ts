@@ -1,3 +1,5 @@
+import { LINKS } from "@/utils/constants"
+
 /** The languages of the site. Italian is the default: its pages have no prefix (`/#/about`), English ones `/en` (`/#/en/about`). */
 export const LOCALES = ["it", "en"] as const
 export type Locale = (typeof LOCALES)[number]
@@ -35,5 +37,5 @@ export function localizePath(pathname: string, locale: Locale): string {
 
 /** A page of polinetwork.org in `locale`: the site uses the same `/en` prefix for its English pages */
 export function polinetworkUrl(pathname: string, locale: Locale): string {
-  return new URL(localizePath(pathname, locale), "https://polinetwork.org").href
+  return new URL(localizePath(pathname, locale), LINKS.polinetworkMain).href
 }
