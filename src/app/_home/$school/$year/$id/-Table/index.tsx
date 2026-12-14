@@ -23,7 +23,7 @@ import type { School } from "@/utils/types/data/school"
 import { getColumns } from "./columns"
 import Pagination from "./Pagination"
 import { Toolbar } from "./Toolbar"
-import { getHeaderBorder, getRowSpan } from "./utils"
+import { downloadCsv, getHeaderBorder, getRowSpan, tableToCsv } from "./utils"
 
 interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
   school: School
@@ -54,7 +54,7 @@ type ColumnVisibility = {
   [key in keyof StudentTableRow]?: boolean
 }
 
-export default function Table({ table: _table, csvFilename: _ }: TableProps) {
+export default function Table({ table: _table, csvFilename }: TableProps) {
   const has = makeHas(_table)
   const [columnVisibility, setColumnVisibility] =
     useState<ColumnVisibility>(has)
@@ -83,11 +83,9 @@ export default function Table({ table: _table, csvFilename: _ }: TableProps) {
     getFacetedUniqueValues: getFacetedUniqueValues(),
   })
 
-  // const csv = useMemo(() => (_table ? Store.tableToCsv(_table) : ""), [_table]);
   function handleCsvDownload(): void {
-    // downloadCsv(csv, csvFilename);
+    downloadCsv(tableToCsv(table), csvFilename)
   }
-  //
 
   return (
     <>

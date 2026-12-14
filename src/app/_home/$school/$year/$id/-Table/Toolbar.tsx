@@ -1,11 +1,11 @@
 import type { Table } from "@tanstack/react-table"
 import { useState } from "react"
 import { LuCircleX } from "react-icons/lu"
+import { MdDownload } from "react-icons/md"
 import { Removable } from "@/components/custom-ui/Removable"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useStudentId } from "@/hooks/use-student-id"
-// import { MdDownload } from "react-icons/md";
 // import { FilterBtn } from "./FilterBtn";
 // import { enrollStatusOpts, enrollAllowedOpts } from "./columns";
 // import StudentResult from "@/utils/types/data/parsed/Ranking/StudentResult";
@@ -18,7 +18,7 @@ type Props = {
   onCsvClick: () => void
 }
 
-export function Toolbar({ has, onCsvClick: _, table }: Props) {
+export function Toolbar({ has, onCsvClick, table }: Props) {
   const idCol = table.getColumn("id")
   // const enrollStatusCol = table.getColumn("enrollStatus");
   // const enrollAllowedCol = table.getColumn("enrollAllowed");
@@ -107,6 +107,16 @@ export function Toolbar({ has, onCsvClick: _, table }: Props) {
           )}
         </div>
       )}
+      <div className="flex flex-1 justify-end">
+        <Button
+          variant="outline"
+          className="whitespace-nowrap"
+          onClick={onCsvClick}
+        >
+          <MdDownload size={20} />
+          <span className="max-sm:sr-only">Scarica CSV</span>
+        </Button>
+      </div>
     </div>
   )
 }
@@ -126,14 +136,4 @@ export function Toolbar({ has, onCsvClick: _, table }: Props) {
 //       options={enrollStatusOpts}
 //     />
 //   )}
-// </div>
-// <div className="flex justify-end">
-//   <Button
-//     variant="outline"
-//     className="whitespace-nowrap"
-//     onClick={onCsvClick}
-//   >
-//     <MdDownload size={20} />
-//     <span className="max-sm:hidden">Download CSV</span>
-//   </Button>
 // </div>
