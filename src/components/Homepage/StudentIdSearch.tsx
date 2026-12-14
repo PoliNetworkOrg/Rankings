@@ -2,9 +2,11 @@ import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { Suspense, useEffect, useState } from "react"
 import { LuInfo, LuLock, LuShieldCheck } from "react-icons/lu"
+import { useTranslations } from "use-intl"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useQueries } from "@/hooks/use-queries"
+import { useSchoolName } from "@/hooks/use-school-name"
 import { useStudentId } from "@/hooks/use-student-id"
 import { sha256 } from "@/utils/strings/crypto"
 import type { IndexEntry } from "@/utils/types/data/ranking"
@@ -69,6 +71,8 @@ function getSortedGroups(results: GroupedResults | null) {
 }
 
 export function StudentIdSearch() {
+  const t = useTranslations("studentSearch")
+  const tCommon = useTranslations("common")
   const [studentId, setStudentId] = useState("")
   const [currentId, setSavedId] = useStudentId()
   const [prevCurrentId, setPrevCurrentId] = useState<string | null>(null)
@@ -132,11 +136,10 @@ export function StudentIdSearch() {
       <div className="relative space-y-4">
         <div>
           <h3 className="font-semibold text-slate-800 text-xl dark:text-slate-200">
-            🔍 Ricerca per matricola
+            {t("title")}
           </h3>
           <p className="mt-2 text-slate-600 text-sm dark:text-slate-400">
-            Inserisci il tuo numero di matricola per cercarlo nelle graduatorie
-            archiviate
+            {t("description")}
           </p>
         </div>
 
@@ -148,8 +151,8 @@ export function StudentIdSearch() {
             >
               <Input
                 type="text"
-                aria-label="Numero matricola"
-                placeholder="Numero matricola"
+                aria-label={t("input")}
+                placeholder={t("input")}
                 value={studentId}
                 onChange={(e) => setStudentId(e.target.value)}
                 className="flex-1"
@@ -158,7 +161,7 @@ export function StudentIdSearch() {
                 type="submit"
                 disabled={!isValidFormat || !studentId || isLoading}
               >
-                {isLoading ? "Caricamento..." : "Mostra risultati"}
+                {isLoading ? tCommon("loading") : t("submit")}
               </Button>
             </form>
           ) : (
@@ -169,7 +172,7 @@ export function StudentIdSearch() {
         {results && totalCount > 0 && (
           <div className="space-y-3">
             <p className="font-medium text-slate-700 text-sm dark:text-slate-300">
-              Trovato in {totalCount} graduatori{totalCount === 1 ? "a" : "e"}:
+              {t("found", { count: totalCount })}
             </p>
             {sortedGroups.map((group) => (
               <SchoolYearGroup
@@ -185,7 +188,7 @@ export function StudentIdSearch() {
         {submittedId && studentIdIndex && totalCount === 0 && (
           <div className="rounded-lg border border-amber-200 bg-amber-50/50 p-3 dark:border-amber-800 dark:bg-amber-900/20">
             <p className="text-amber-700 text-sm dark:text-amber-300">
-              Nessuna graduatoria trovata per questa matricola
+              {t("notFound")}
             </p>
           </div>
         )}
@@ -193,18 +196,15 @@ export function StudentIdSearch() {
         <div className="space-y-2 pt-2">
           <div className="flex items-center gap-2 text-slate-500 text-xs dark:text-slate-500">
             <LuInfo className="shrink-0" size={14} />
-            <span>Formato richiesto: AB1234</span>
+            <span>{t("tips.format")}</span>
           </div>
           <div className="flex items-center gap-2 text-slate-500 text-xs dark:text-slate-500">
             <LuLock className="shrink-0" size={14} />
-            <span>Non condividere il tuo numero di matricola con altri</span>
+            <span>{t("tips.private")}</span>
           </div>
           <div className="flex items-center gap-2 text-slate-500 text-xs dark:text-slate-500">
             <LuShieldCheck className="shrink-0" size={14} />
-            <span>
-              I numeri di matricola sono anonimizzati tramite hash nel nostro
-              archivio
-            </span>
+            <span>{t("tips.hashed")}</span>
           </div>
         </div>
       </div>
@@ -221,6 +221,7 @@ function SchoolYearGroup({
   year: number
   entries: IndexEntry[]
 }) {
+  const schoolName = useSchoolName()
   const sortedEntries = [...entries].sort((a, b) => {
     if (a.phase.language !== b.phase.language)
       return a.phase.language.localeCompare(b.phase.language)
@@ -234,7 +235,7 @@ function SchoolYearGroup({
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
       <div className="flex items-center gap-2 bg-slate-100 px-4 py-2 font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200">
-        <span>{school}</span>
+        <span>{schoolName(school)}</span>
         <span className="text-slate-500 dark:text-slate-400">•</span>
         <span>{year}</span>
       </div>

@@ -1,0 +1,8 @@
+{
+  "home": "Home",
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme",
+    "lightExperimental": "Light mode is experimental, expect issues"
+  }
+}

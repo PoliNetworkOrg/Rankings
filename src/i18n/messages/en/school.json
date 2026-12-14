@@ -1,0 +1,5 @@
+{
+  "title": "Year of enrolment",
+  "subtitle": "Pick the academic year whose rankings you want to see",
+  "available": "{count, plural, one {# year available} other {# years available}}, from {from} to {to}"
+}

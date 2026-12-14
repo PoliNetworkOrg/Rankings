@@ -1,6 +1,5 @@
 import CustomMap from "./CustomMap"
-import { capitaliseWords } from "./strings/capitalisation"
-import { numberToOrdinalString, numberToRoman } from "./strings/numbers"
+import { numberToRoman } from "./strings/numbers"
 import type { PhaseGroups, PhaseLink } from "./types/data/phase"
 import type { IndexEntry } from "./types/data/ranking"
 
@@ -17,11 +16,6 @@ export function getPhaseGroups(index: IndexEntry[]): PhaseGroups {
   console.debug({ phaseGroups: phaseGroups })
   return phaseGroups
 }
-
-export const phaseGroupLabel = (primary: number) =>
-  primary === 0
-    ? "Fase Generale"
-    : capitaliseWords(`${numberToOrdinalString(primary, "a")} fase`)
 
 export const phaseLinkLabel = (p: PhaseLink) =>
   p.secondary === 0

@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 import { createFileRoute, Link, redirect } from "@tanstack/react-router"
+import { useTranslations } from "use-intl"
 import Page from "@/components/custom-ui/Page"
 import { ArchiveTip } from "@/components/Homepage/ArchiveTip"
 import PathBreadcrumb from "@/components/PathBreadcrumb"
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/_home/$school/")({
 
 function RouteComponent() {
   const { school } = Route.useParams()
+  const t = useTranslations("school")
   const queries = useQueries()
   const { data, isPending } = useQuery(queries.index)
 
@@ -33,10 +35,10 @@ function RouteComponent() {
       <PathBreadcrumb />
       <div className="space-y-1">
         <h2 className="font-semibold text-3xl text-slate-900 dark:text-slate-100">
-          Anno di immatricolazione
+          {t("title")}
         </h2>
         <p className="text-base text-slate-600 dark:text-slate-300">
-          Seleziona l'anno accademico di cui vuoi consultare le graduatorie
+          {t("subtitle")}
         </p>
       </div>
 
@@ -70,9 +72,12 @@ function RouteComponent() {
 
         {years.length > 0 && (
           <p className="self-center text-center text-slate-500 text-xs dark:text-slate-500">
-            {years.length}{" "}
-            {years.length === 1 ? "anno disponibile" : "anni disponibili"} dal{" "}
-            {years[years.length - 1]} al {years[0]}
+            {t("available", {
+              count: years.length,
+              // Years as written, not as numbers ("2,024")
+              from: String(years[years.length - 1]),
+              to: String(years[0]),
+            })}
           </p>
         )}
       </div>

@@ -1,0 +1,16 @@
+{
+  "phase": {
+    "general": "Fase Generale",
+    "ordinal": "{number}ª Fase",
+    "roman": "{number} Fase",
+    "group": "{ordinal} Fase"
+  },
+  "ranking": {
+    "general": "Graduatoria Generale",
+    "generalShort": "Generale",
+    "ordinal": "{number}ª Graduatoria",
+    "roman": "{number} Grad.",
+    "button": "{number}ª"
+  },
+  "extraEu": "Extra-UE"
+}

@@ -3,13 +3,17 @@ import { Link, useParams } from "@tanstack/react-router"
 import { Suspense } from "react"
 import { ErrorBoundary } from "react-error-boundary"
 import { LuArrowRight, LuHouse } from "react-icons/lu"
+import { useTranslations } from "use-intl"
+import { usePhaseLabels } from "@/hooks/use-phase-labels"
 import { useQueries } from "@/hooks/use-queries"
-import { numberToRoman } from "@/utils/strings/numbers"
+import { useSchoolName } from "@/hooks/use-school-name"
 import { cn } from "@/utils/ui"
 import PhaseFlag from "./custom-ui/PhaseFlag"
 import { Badge } from "./ui/badge"
 
 export default function PathBreadcrumb() {
+  const t = useTranslations("header")
+  const schoolName = useSchoolName()
   const params = useParams({
     shouldThrow: false,
     strict: false,
@@ -24,12 +28,12 @@ export default function PathBreadcrumb() {
   return (
     <div className="flex w-full items-center gap-2 text-lg max-sm:flex-col max-sm:items-start max-sm:gap-4">
       <div className="flex items-center gap-2 text-lg">
-        <Link aria-label="Home" to="/">
+        <Link aria-label={t("home")} to="/">
           <LuHouse size={18} />
         </Link>
         <LuArrowRight size={18} />
         <Link to="/$school" params={{ school }}>
-          {school}
+          {schoolName(school)}
         </Link>
         {year && (
           <>
@@ -65,6 +69,7 @@ export function RankingInfo({
 }) {
   const q = useQueries()
   const ranking = useSuspenseQuery(q.ranking(id))
+  const labels = usePhaseLabels()
 
   const Content = () => (
     <>
@@ -78,27 +83,17 @@ export function RankingInfo({
         )}
       >
         <PhaseFlag phase={ranking.data.phase} />
-        {ranking.data.phase.primary === 0
-          ? "Fase Generale"
-          : extended
-            ? `${ranking.data.phase.primary}ª Fase`
-            : `${numberToRoman(ranking.data.phase.primary)} Fase`}
+        {labels.phase(ranking.data.phase, extended)}
       </Badge>
       <Badge variant="secondary">
-        {ranking.data.phase.secondary
-          ? extended
-            ? `${ranking.data.phase.secondary}ª Graduatoria`
-            : `${numberToRoman(ranking.data.phase.secondary)} Grad.`
-          : extended
-            ? "Graduatoria Generale"
-            : "Generale"}
+        {labels.ranking(ranking.data.phase, extended)}
       </Badge>
       {ranking.data.phase.isExtraEu && (
         <Badge
           className="border-dashed dark:border-amber-500 dark:text-amber-500"
           variant="outline"
         >
-          Extra-UE
+          {labels.extraEu}
         </Badge>
       )}
     </>

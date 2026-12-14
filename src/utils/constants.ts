@@ -1,5 +1,11 @@
 export const LINKS = {
   polinetworkMain: "https://polinetwork.org",
+  /** Pages of polinetwork.org, by their Italian path: see `polinetworkUrl` */
+  polinetworkPages: {
+    home: "/",
+    contacts: "/contatti",
+    privacy: "/privacy",
+  },
   githubSource: {
     web: "https://github.com/PoliNetworkOrg/Rankings",
     dati: "https://github.com/PoliNetworkOrg/rankings-data",
@@ -36,6 +42,7 @@ export const SALT = "saltPoliNetwork" as const
 export const LOCAL_STORAGE = {
   darkMode: "pnr_dark_mode",
   searchedStudentId: "pnr_searched_student_id",
+  locale: "pnr_locale",
 }
 
 type Credit = {

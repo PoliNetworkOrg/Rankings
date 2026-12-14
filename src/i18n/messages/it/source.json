@@ -1,0 +1,22 @@
+{
+  "title": "Source",
+  "intro": "Il codice è suddiviso in più repository:",
+  "columns": {
+    "repo": "Repo",
+    "description": "Descrizione"
+  },
+  "repos": {
+    "web": {
+      "name": "Web",
+      "description": "Questa web-app"
+    },
+    "script": {
+      "name": "Script",
+      "description": "Script che scarica i dati dal Politecnico e li trasforma in json"
+    },
+    "data": {
+      "name": "Dati",
+      "description": "Contiene i dati originali e l'output dello script"
+    }
+  }
+}

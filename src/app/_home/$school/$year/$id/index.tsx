@@ -5,12 +5,14 @@ import {
   redirect,
 } from "@tanstack/react-router"
 import { useContext, useMemo } from "react"
+import { useTranslations } from "use-intl"
 import { queryClient } from "@/app/__root"
 import Alert from "@/components/custom-ui/Alert"
 import Page from "@/components/custom-ui/Page.tsx"
 import Spinner from "@/components/custom-ui/Spinner"
 import PathBreadcrumb from "@/components/PathBreadcrumb.tsx"
 import MobileContext from "@/contexts/MobileContext"
+import { useErrorMessage } from "@/hooks/use-error-message"
 import { useQueries } from "@/hooks/use-queries"
 import { useSettingsStore } from "@/stores/settings-store"
 import CustomMap from "@/utils/CustomMap"
@@ -149,16 +151,20 @@ export const Route = createFileRoute("/_home/$school/$year/$id/")({
     const queries = getActiveQueries(state)
     queryClient.prefetchQuery(queries.ranking(params.id))
   },
-  errorComponent: ({ error }) => {
-    if (error instanceof NotFoundError) return <p>Ranking not found</p>
-
-    return <ErrorComponent error={error} />
-  },
+  errorComponent: RankingError,
   component: RouteComponent,
 })
 
+function RankingError({ error }: { error: Error }) {
+  const t = useTranslations("common.errors")
+  if (error instanceof NotFoundError) return <p>{t("notFound")}</p>
+
+  return <ErrorComponent error={error} />
+}
+
 function RouteComponent() {
   const params = Route.useParams()
+  const errorMessage = useErrorMessage()
   const queries = useQueries()
   const {
     data: ranking,
@@ -170,7 +176,7 @@ function RouteComponent() {
   if (error)
     return (
       <Page>
-        <Alert level="error">{error.message}</Alert>
+        <Alert level="error">{errorMessage(error)}</Alert>
       </Page>
     )
   // key resets course/location/table state when switching ranking

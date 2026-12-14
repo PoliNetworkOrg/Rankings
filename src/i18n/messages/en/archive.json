@@ -1,0 +1,8 @@
+{
+  "contains": "The archive holds",
+  "schoolContains": "The <school>{schoolName}</school> archive holds",
+  "rankings": "{count, plural, one {# ranking} other {# rankings}}",
+  "spread": "across",
+  "years": "{count, plural, one {# year} other {# years}}",
+  "missingWarning": "Some rankings may be missing for certain years or phases."
+}

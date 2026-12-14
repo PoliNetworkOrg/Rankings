@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "logoAlt": "Logo di PoliNetwork"
+  },
+  "loading": "Caricamento…",
+  "alert": {
+    "error": "Errore",
+    "warning": "Attenzione",
+    "success": "Fatto",
+    "info": "Info"
+  },
+  "errors": {
+    "fetch": "Qualcosa è andato storto durante il caricamento dei dati, riprova più tardi.",
+    "notFound": "Graduatoria non trovata"
+  }
+}

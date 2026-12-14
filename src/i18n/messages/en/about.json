@@ -1,0 +1,11 @@
+{
+  "title": "About",
+  "intro": "This project keeps the history of the admission rankings of Politecnico di Milano.",
+  "design": "It shows them in a clearer, responsive layout, made by our design team.",
+  "credits": "Contributors:",
+  "contentNote": "Content contributors provided missing rankings (with the original links or raw data) or other data to display.",
+  "issues": "To report a bug or a problem with the site, use the <link>Issues section of our repository</link>.",
+  "contribute": "Would you like to help build the network's projects, or learn more about us? <link>Get in touch!</link>",
+  "version": "Version: {version}",
+  "madeWithLove": "Made with love by <link>PoliNetwork</link> ❤️"
+}

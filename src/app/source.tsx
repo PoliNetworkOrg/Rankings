@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router"
 
 import type { IconType } from "react-icons"
 import { LuDatabase, LuGlobe, LuSettings } from "react-icons/lu"
+import { useTranslations } from "use-intl"
 import Page from "@/components/custom-ui/Page"
 import {
   Table,
@@ -14,31 +15,16 @@ import {
 import { LINKS } from "@/utils/constants"
 
 type Source = {
-  name: string
+  /** Its name and description in the messages, under `source.repos` */
+  key: "web" | "script" | "data"
   link: string
-  desc: string
   icon?: IconType
 }
 
 const sources: Source[] = [
-  {
-    name: "Web",
-    link: LINKS.githubSource.web,
-    desc: "Questa web-app",
-    icon: LuGlobe,
-  },
-  {
-    name: "Script",
-    link: LINKS.githubSource.script,
-    desc: "Script che scarica i dati dal Politecnico e li trasforma in json",
-    icon: LuSettings,
-  },
-  {
-    name: "Dati",
-    link: LINKS.githubSource.dati,
-    desc: "Contiene i dati originali e l'output dello script",
-    icon: LuDatabase,
-  },
+  { key: "web", link: LINKS.githubSource.web, icon: LuGlobe },
+  { key: "script", link: LINKS.githubSource.script, icon: LuSettings },
+  { key: "data", link: LINKS.githubSource.dati, icon: LuDatabase },
 ]
 
 export const Route = createFileRoute("/source")({
@@ -46,23 +32,24 @@ export const Route = createFileRoute("/source")({
 })
 
 function RouteComponent() {
+  const t = useTranslations("source")
   return (
     <Page className="items-center">
       <div className="flex flex-col gap-8 p-8 text-justify">
-        <h2 className="text-center font-bold text-lg">Source</h2>
+        <h2 className="text-center font-bold text-lg">{t("title")}</h2>
         <div>
-          <p>Il codice è suddiviso in più repository:</p>
+          <p>{t("intro")}</p>
           <div className="my-4 rounded-md border border-slate-300 **:border-slate-300 dark:border-slate-700 **:dark:border-slate-700">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Repo</TableHead>
-                  <TableHead>Descrizione</TableHead>
+                  <TableHead>{t("columns.repo")}</TableHead>
+                  <TableHead>{t("columns.description")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {sources.map((source) => (
-                  <TableRow key={source.name}>
+                  <TableRow key={source.key}>
                     <TableCell className="pr-4">
                       <a
                         target="_blank"
@@ -73,10 +60,12 @@ function RouteComponent() {
                         {source.icon && (
                           <source.icon className="mr-1" size={16} />
                         )}
-                        {source.name}
+                        {t(`repos.${source.key}.name`)}
                       </a>
                     </TableCell>
-                    <TableCell>{source.desc}</TableCell>
+                    <TableCell>
+                      {t(`repos.${source.key}.description`)}
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>

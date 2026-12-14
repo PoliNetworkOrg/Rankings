@@ -1,0 +1,18 @@
+{
+  "Architettura": {
+    "name": "Architettura",
+    "description": "Progettazione architettonica e spaziale"
+  },
+  "Design": {
+    "name": "Design",
+    "description": "Interni, prodotto industriale, comunicazione e moda"
+  },
+  "Ingegneria": {
+    "name": "Ingegneria",
+    "description": "Scienze e tecnologie ingegneristiche"
+  },
+  "Urbanistica": {
+    "name": "Urbanistica",
+    "description": "Pianificazione urbana e territoriale"
+  }
+}

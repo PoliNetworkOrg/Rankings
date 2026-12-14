@@ -1,6 +1,7 @@
 import { CheckIcon, PlusCircledIcon } from "@radix-ui/react-icons"
 import type { Column } from "@tanstack/react-table"
 import { useState } from "react"
+import { useTranslations } from "use-intl"
 import { Removable } from "@/components/custom-ui/Removable"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -42,6 +43,7 @@ export function FilterBtn<TData, TValue>({
   "use no memo"
   // react-compiler is not compatible at the moment, it causes UI to not rerender
   // when table/filter state changes
+  const t = useTranslations("ranking.filter")
   const [open, setOpen] = useState<boolean>(false)
   const facets = column.getFacetedUniqueValues()
   const selectedValues = new Set(column?.getFilterValue() as string[])
@@ -96,7 +98,7 @@ export function FilterBtn<TData, TValue>({
                     size="small"
                     className="rounded-sm px-1 font-normal"
                   >
-                    {selectedValues.size} selezionati
+                    {t("selected", { count: selectedValues.size })}
                   </Badge>
                 ) : (
                   options
@@ -121,7 +123,7 @@ export function FilterBtn<TData, TValue>({
         <Command>
           <CommandInput placeholder={title} />
           <CommandList>
-            <CommandEmpty>Nessun filtro trovato</CommandEmpty>
+            <CommandEmpty>{t("empty")}</CommandEmpty>
             <CommandGroup>
               {options.map((option) => {
                 const facet = facets.get(option.originalValue)
@@ -162,7 +164,7 @@ export function FilterBtn<TData, TValue>({
                     onSelect={handleClearFilter}
                     className="justify-center text-center"
                   >
-                    Pulisci i filtri
+                    {t("clear")}
                   </CommandItem>
                 </CommandGroup>
               </>
@@ -178,7 +180,7 @@ export function FilterBtn<TData, TValue>({
         orientation="vertical"
         className="mx-2 h-4 bg-slate-400 dark:bg-slate-600"
       />
-      {singleOption?.label ?? "N/A"}
+      {singleOption?.label ?? t("notAvailable")}
     </Removable>
   )
 }

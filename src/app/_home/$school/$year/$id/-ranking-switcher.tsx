@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { useState } from "react"
 import { LuArrowLeftRight } from "react-icons/lu"
+import { useTranslations } from "use-intl"
 import { RankingSelector } from "@/components/Homepage/RankingSelector"
 import { Button } from "@/components/ui/button"
 import {
@@ -21,6 +22,7 @@ type Props = {
 }
 
 export function RankingSwitcher({ school, year, search }: Props) {
+  const t = useTranslations("ranking")
   const queries = useQueries()
   const { data } = useQuery(queries.index)
   const [open, setOpen] = useState(false)
@@ -37,7 +39,7 @@ export function RankingSwitcher({ school, year, search }: Props) {
       <PopoverTrigger asChild>
         <Button variant="outline" className="h-9 gap-2 whitespace-nowrap">
           <LuArrowLeftRight size={16} />
-          Cambia graduatoria
+          {t("switch")}
         </Button>
       </PopoverTrigger>
       <PopoverContent

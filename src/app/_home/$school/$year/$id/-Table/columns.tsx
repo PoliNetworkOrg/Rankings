@@ -1,18 +1,27 @@
 import type { ColumnDef, Row } from "@tanstack/react-table"
+import type { Translator } from "@/i18n"
 import { capitaliseWords } from "@/utils/strings/capitalisation"
 import type { StudentTableRow } from "@/utils/types/data/ranking"
 import type { FilterOption } from "./FilterBtn"
 
-export const enrollAllowedOpts: FilterOption<boolean>[] = [
+type T = Translator<"ranking">
+
+/** The value a yes/no cell is filtered by, the same in every language */
+function boolValue(value?: boolean): string {
+  if (value === undefined) return "-"
+  return value ? "si" : "no"
+}
+
+export const enrollAllowedOpts = (t: T): FilterOption<boolean>[] => [
   {
     originalValue: true,
-    value: "si",
-    label: "Si",
+    value: boolValue(true),
+    label: t("values.yes"),
   },
   {
     originalValue: false,
-    value: "no",
-    label: "No",
+    value: boolValue(false),
+    label: t("values.no"),
   },
 ]
 
@@ -39,7 +48,7 @@ function boolFilterFn(
   if (!filter || filter.length === 0) return true
   const boolVal: boolean | undefined = row.getValue(id)
   if (boolVal === undefined) return false
-  return filter.includes(Formatter.displayBool(boolVal).toLowerCase())
+  return filter.includes(boolValue(boolVal))
 }
 
 // biome-ignore lint/complexity/noStaticOnlyClass: TODO I want it this way for now
@@ -49,9 +58,9 @@ class Formatter {
     return value
   }
 
-  static displayBool(value?: boolean): string {
+  static displayBool(t: T, value?: boolean): string {
     if (value === undefined) return "-"
-    return value ? "Si" : "No"
+    return value ? t("values.yes") : t("values.no")
   }
 
   static displayScore(value?: number): string {
@@ -82,22 +91,23 @@ class Formatter {
 }
 
 export function getColumns(
-  rows: StudentTableRow[]
+  rows: StudentTableRow[],
+  t: T
 ): ColumnDef<StudentTableRow>[] {
   return [
     {
-      header: "Posizione",
+      header: t("columns.position"),
       columns: [
         {
           accessorKey: "position",
-          header: "Merito",
+          header: t("columns.merit"),
           cell: ({ getValue }) => {
             const value = getValue()
             return Formatter.displayString(value)
           },
         },
         {
-          header: "Corso",
+          header: t("columns.course"),
           accessorFn: ({ course }) => {
             return course?.position
           },
@@ -109,7 +119,7 @@ export function getColumns(
       ],
     },
     {
-      header: "Punteggio",
+      header: t("columns.score"),
       columns: [
         {
           accessorKey: "result",
@@ -122,11 +132,11 @@ export function getColumns(
       ],
     },
     {
-      header: "Immatricolazione",
+      header: t("columns.enrollment"),
       columns: [
         {
           accessorKey: "canEnroll",
-          header: "Consentita",
+          header: t("columns.enrollmentAllowed"),
           id: "canEnroll",
           accessorFn: (row) => {
             if (row.course) return row.course.canEnroll
@@ -134,8 +144,10 @@ export function getColumns(
           },
           cell: ({ getValue }) => {
             const value = getValue()
-            const str = Formatter.displayBool(value)
-            return Formatter.displayOption(str, enrollAllowedOpts)
+            return Formatter.displayOption(
+              boolValue(value),
+              enrollAllowedOpts(t)
+            )
           },
           filterFn: boolFilterFn,
         },
@@ -157,7 +169,7 @@ export function getColumns(
         // },
         {
           id: "canEnrollCourse",
-          header: "Corso",
+          header: t("columns.enrollmentCourse"),
           accessorFn: (row) => {
             if (!row.canEnroll || !row.course) return "-"
             if (row.course && !row.course.canEnroll) return "-"
@@ -176,7 +188,7 @@ export function getColumns(
     },
     {
       id: "ofa",
-      header: "Ofa",
+      header: t("columns.ofa"),
       columns:
         rows.length > 0
           ? Object.keys(rows[0].ofa).map((k) => ({
@@ -186,13 +198,13 @@ export function getColumns(
               filterFn: boolFilterFn,
               cell: ({ getValue }) => {
                 const value = getValue()
-                return Formatter.displayBool(value)
+                return Formatter.displayBool(t, value)
               },
             }))
           : [],
     },
     {
-      header: "Risultati singole sezioni",
+      header: t("columns.sectionsResults"),
       id: "sectionsResults",
       columns:
         rows.length > 0 && rows[0].sectionsResults
@@ -207,11 +219,11 @@ export function getColumns(
           : [],
     },
     {
-      header: "Risposte corrette",
+      header: t("columns.correctAnswers"),
       columns: [
         {
           accessorKey: "englishResult",
-          header: "Inglese",
+          header: t("columns.english"),
           cell: ({ getValue }) => {
             const value = getValue()
             return Formatter.displayString(value)
@@ -220,11 +232,11 @@ export function getColumns(
       ],
     },
     {
-      header: "Dati personali",
+      header: t("columns.personalData"),
       columns: [
         {
           accessorKey: "id",
-          header: "Matricola (Hash)",
+          header: t("columns.studentIdHash"),
           id: "id",
           cell: ({ getValue }) => {
             const value = getValue()
@@ -245,7 +257,7 @@ export function getColumns(
         {
           id: "birthDate",
           accessorKey: "birthDate",
-          header: "Data di nascita",
+          header: t("columns.birthDate"),
           cell: ({ getValue }) => {
             const value = getValue()
             return Formatter.displayString(value)

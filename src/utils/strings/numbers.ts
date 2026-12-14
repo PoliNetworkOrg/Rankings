@@ -9,6 +9,28 @@ export function numberToOrdinalString(num: number, final: Final): string {
   return ORDINAL[num - 1] + final
 }
 
+const ORDINAL_EN = [
+  "first",
+  "second",
+  "third",
+  "fourth",
+  "fifth",
+  "sixth",
+  "seventh",
+  "eighth",
+  "ninth",
+  "tenth",
+]
+
+/** An ordinal number in words, in English: `1` is "first" */
+export function numberToOrdinalStringEn(num: number): string {
+  if (num > 0 && num <= ORDINAL_EN.length) return ORDINAL_EN[num - 1]
+  const tens = num % 100
+  if (tens >= 11 && tens <= 13) return `${num}th`
+  const suffix = { 1: "st", 2: "nd", 3: "rd" }[num % 10] ?? "th"
+  return `${num}${suffix}`
+}
+
 export function numberToRoman(num: number): string {
   return ROMAN[num]
 }

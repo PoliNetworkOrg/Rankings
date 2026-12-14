@@ -1,0 +1,16 @@
+{
+  "phase": {
+    "general": "General Phase",
+    "ordinal": "Phase {number}",
+    "roman": "Phase {number}",
+    "group": "{ordinal} Phase"
+  },
+  "ranking": {
+    "general": "General Ranking",
+    "generalShort": "General",
+    "ordinal": "Ranking {number}",
+    "roman": "Ranking {number}",
+    "button": "{number}"
+  },
+  "extraEu": "Non-EU"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "🔍 Ricerca per matricola",
+  "description": "Inserisci il tuo numero di matricola per cercarlo nelle graduatorie archiviate",
+  "input": "Numero matricola",
+  "submit": "Mostra risultati",
+  "found": "Trovato in {count, plural, one {# graduatoria} other {# graduatorie}}:",
+  "notFound": "Nessuna graduatoria trovata per questa matricola",
+  "tips": {
+    "format": "Formato richiesto: AB1234",
+    "private": "Non condividere il tuo numero di matricola con altri",
+    "hashed": "I numeri di matricola sono anonimizzati tramite hash nel nostro archivio"
+  }
+}

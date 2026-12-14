@@ -1,0 +1,5 @@
+{
+  "title": "Anno di immatricolazione",
+  "subtitle": "Seleziona l'anno accademico di cui vuoi consultare le graduatorie",
+  "available": "{count, plural, one {# anno disponibile} other {# anni disponibili}} dal {from} al {to}"
+}

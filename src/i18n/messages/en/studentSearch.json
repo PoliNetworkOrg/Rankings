@@ -1,0 +1,13 @@
+{
+  "title": "🔍 Search by student ID",
+  "description": "Enter your student ID (matricola) to look for it in the archived rankings",
+  "input": "Student ID",
+  "submit": "Show results",
+  "found": "Found in {count, plural, one {# ranking} other {# rankings}}:",
+  "notFound": "No ranking found for this student ID",
+  "tips": {
+    "format": "Required format: AB1234",
+    "private": "Don't share your student ID with anyone",
+    "hashed": "Student IDs are anonymised with a hash in our archive"
+  }
+}

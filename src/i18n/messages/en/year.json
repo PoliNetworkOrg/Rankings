@@ -1,0 +1,10 @@
+{
+  "title": "Select a ranking",
+  "subtitle": "Choose the ranking you want to see for <school>{schoolName}</school> {year}",
+  "total": "{count, plural, one {# ranking available} other {# rankings available}} in total.",
+  "empty": "No rankings available",
+  "missing": {
+    "question": "Why can't I find a ranking?",
+    "answer": "Over the years Politecnico has changed the way it publishes rankings, and it removes the raw files from its public servers very quickly, which broke our scraping and parsing script. <br></br> While the script was (slowly) rewritten and maintained, some of these rankings were lost, or never found because they had already been removed."
+  }
+}

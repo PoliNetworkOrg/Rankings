@@ -1,0 +1,8 @@
+{
+  "contains": "L'archivio contiene",
+  "schoolContains": "L'archivio <school>{schoolName}</school> contiene",
+  "rankings": "{count, plural, one {# graduatoria} other {# graduatorie}}",
+  "spread": "distribuite su",
+  "years": "{count, plural, one {# anno} other {# anni}}",
+  "missingWarning": "Alcune graduatorie potrebbero non essere disponibili per determinati anni o fasi."
+}
