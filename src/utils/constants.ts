@@ -18,11 +18,6 @@ export const LINKS = {
   githubPreviewDomain: "polinetworkorg.github.io",
 } as const
 
-export enum DATA_REF {
-  STABLE = "stable",
-  MAIN = "main",
-}
-
 export const DATA_SOURCE = { github: "github", local: "local" } as const
 
 export const SCHOOLS = [
@@ -33,9 +28,6 @@ export const SCHOOLS = [
 ] as const
 
 export const ALERT_LEVELS = ["error", "warning", "success", "info"] as const
-
-export const ABS_ORDER = "absorder" as const
-export const NO_GROUP = "__no_group__"
 
 export const SALT = "saltPoliNetwork" as const
 

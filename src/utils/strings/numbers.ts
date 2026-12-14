@@ -1,8 +1,3 @@
-export function containsOnlyNumbers(input?: string): boolean {
-  if (!input) return false
-  return /^[0-9]+$/.test(input)
-}
-
 type Final = "o" | "a" | "i" | "e"
 export function numberToOrdinalString(num: number, final: Final): string {
   if (num === 0 || num > ORDINAL.length - 1) return `${num}-esim${final}`

@@ -25,19 +25,6 @@ export const enrollAllowedOpts = (t: T): FilterOption<boolean>[] => [
   },
 ]
 
-export const enrollStatusOpts: FilterOption<string>[] = [
-  {
-    originalValue: "assegnato",
-    value: "assegnato",
-    label: "Assegnato",
-  },
-  {
-    originalValue: "prenotato",
-    value: "prenotato",
-    label: "Prenotato",
-  },
-]
-
 export const OFA_COLUMN_PREFIX = "ofa_"
 
 function boolFilterFn(
@@ -151,22 +138,6 @@ export function getColumns(
           },
           filterFn: boolFilterFn,
         },
-        // {
-        //   accessorKey: "enrollStatus",
-        //   header: "Stato",
-        //   id: "enrollStatus",
-        //   cell: ({ getValue }) => {
-        //     const value = getValue();
-        //     const str = Formatter.displayString(value);
-        //     return Formatter.displayOption(str, enrollStatusOpts);
-        //   },
-        //   filterFn: (row, id, filter) => {
-        //     const value: string | undefined = row.getValue(id);
-        //     if (!filter) return true;
-        //     if (!value) return false;
-        //     return filter.includes(value.toLowerCase());
-        //   },
-        // },
         {
           id: "canEnrollCourse",
           header: t("columns.enrollmentCourse"),

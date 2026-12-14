@@ -2,7 +2,6 @@ import { useState } from "react"
 import { LuSettings2, LuX } from "react-icons/lu"
 import Page from "../custom-ui/Page"
 import { Button } from "../ui/button"
-import DataSummary from "./DataSummary"
 import Section from "./Section"
 import Settings from "./settings"
 
@@ -26,15 +25,7 @@ export default function DevSettings() {
               <p>Version: {APP_VERSION}</p>
             </Section>
 
-            <Section title="Data info">
-              <DataSummary
-              // stable={stableData} main={mainData}
-              />
-            </Section>
-
-            <Settings
-            // data={stableData}
-            />
+            <Settings />
           </div>
         </Page>
       </div>
