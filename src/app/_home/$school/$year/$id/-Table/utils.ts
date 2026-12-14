@@ -31,6 +31,8 @@ function csvHeader(column: Column<StudentTableRow, unknown>): string {
 function csvValue(value: unknown): string {
   if (value === undefined || value === null) return ""
   if (typeof value === "boolean") return value ? "Si" : "No"
+  // decimal comma, consistent with the ';' separator (Italian locale)
+  if (typeof value === "number") return String(value).replace(".", ",")
   return String(value)
 }
 

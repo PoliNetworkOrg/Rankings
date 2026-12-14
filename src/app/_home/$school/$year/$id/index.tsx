@@ -116,16 +116,20 @@ function getCsvFilename(
   course: string | null,
   location: string | null
 ): string {
+  const { phase } = ranking
+  // language and extra-UE distinguish rankings sharing the same phase name
   return [
     ranking.school,
     ranking.year,
-    ranking.phase.stripped,
+    phase.stripped,
+    phase.language,
+    phase.isExtraEu ? "extra-ue" : null,
     course,
     location,
   ]
     .filter((part) => part !== null && part !== "")
     .join("_")
-    .replace(/[^\p{L}\p{N}_-]+/gu, "-")
+    .replace(/[^\p{L}\p{N}_]+/gu, "-")
     .toLowerCase()
 }
 
