@@ -1,4 +1,6 @@
 import { AiOutlineBulb } from "react-icons/ai"
+import { useTranslations } from "use-intl"
+import { useSchoolName } from "@/hooks/use-school-name"
 import type { BySchoolYearIndex } from "@/utils/types/data/ranking"
 import type { School } from "@/utils/types/data/school"
 
@@ -31,6 +33,8 @@ function getStats(data: BySchoolYearIndex, schoolFilter?: School) {
 }
 
 export function ArchiveTip({ data, schoolFilter }: Props) {
+  const t = useTranslations("archive")
+  const schoolName = useSchoolName()
   const stats = getStats(data, schoolFilter)
 
   return (
@@ -46,17 +50,20 @@ export function ArchiveTip({ data, schoolFilter }: Props) {
           className="shrink-0 text-yellow-600 dark:text-yellow-200"
         />
         <p className="text-slate-700 text-sm leading-relaxed dark:text-slate-300">
-          L'archivio{" "}
-          {schoolFilter && <span className="font-bold">{schoolFilter}</span>}{" "}
-          contiene{" "}
+          {schoolFilter
+            ? t.rich("schoolContains", {
+                school: (chunks) => <span className="font-bold">{chunks}</span>,
+                schoolName: schoolName(schoolFilter),
+              })
+            : t("contains")}{" "}
           <span className="inline-flex items-center rounded-full bg-indigo-100 px-2 py-0.5 font-semibold text-indigo-700 text-xs dark:bg-indigo-900/50 dark:text-indigo-300">
-            {stats.totalRankings} graduatorie
+            {t("rankings", { count: stats.totalRankings })}
           </span>{" "}
           {stats.yearCount !== 0 && (
             <>
-              distribuite su{" "}
+              {t("spread")}{" "}
               <span className="inline-flex items-center rounded-full bg-purple-100 px-2 py-0.5 font-semibold text-purple-700 text-xs dark:bg-purple-900/50 dark:text-purple-300">
-                {stats.yearCount} anni
+                {t("years", { count: stats.yearCount })}
               </span>{" "}
             </>
           )}
@@ -83,8 +90,7 @@ export function ArchiveTip({ data, schoolFilter }: Props) {
               d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
             />
           </svg>
-          Alcune graduatorie potrebbero non essere disponibili per determinati
-          anni o fasi.
+          {t("missingWarning")}
         </p>
       </div>
     </div>

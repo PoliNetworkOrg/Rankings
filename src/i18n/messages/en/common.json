@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "logoAlt": "PoliNetwork logo"
+  },
+  "loading": "Loading…",
+  "alert": {
+    "error": "Error",
+    "warning": "Warning",
+    "success": "Success",
+    "info": "Info"
+  },
+  "errors": {
+    "fetch": "Something went wrong while loading the data, please try again later.",
+    "notFound": "Ranking not found"
+  }
+}

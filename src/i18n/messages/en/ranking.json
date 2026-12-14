@@ -1,0 +1,64 @@
+{
+  "course": {
+    "label": "Programme",
+    "none": "No programme selected",
+    "search": "Search for a programme...",
+    "empty": "No programme found"
+  },
+  "location": {
+    "label": "Campus",
+    "select": "Select a campus...",
+    "search": "Change campus...",
+    "empty": "No campus found."
+  },
+  "studentId": {
+    "label": "Student ID",
+    "clear": "Clear",
+    "recent": "Use your recent search"
+  },
+  "columns": {
+    "position": "Position",
+    "merit": "Overall",
+    "course": "Programme",
+    "score": "Score",
+    "enrollment": "Enrolment",
+    "enrollmentAllowed": "Allowed",
+    "enrollmentCourse": "Programme",
+    "ofa": "OFA",
+    "sectionsResults": "Section results",
+    "correctAnswers": "Correct answers",
+    "english": "English",
+    "personalData": "Personal data",
+    "studentIdHash": "Student ID (Hash)",
+    "birthDate": "Date of birth"
+  },
+  "empty": {
+    "noResults": "The search returned no results",
+    "noRows": "This programme's table has no rows"
+  },
+  "pagination": {
+    "total": "Total rows: {count}",
+    "pageSize": "Rows per page",
+    "page": "Page {page} of {total}",
+    "first": "Go to first page",
+    "previous": "Go to previous page",
+    "next": "Go to next page",
+    "last": "Go to last page"
+  },
+  "values": {
+    "yes": "Yes",
+    "no": "No"
+  },
+  "filter": {
+    "enrollable": "Can enrol",
+    "ofa": "OFA {name}",
+    "selected": "{count} selected",
+    "empty": "No filter found",
+    "clear": "Clear filters",
+    "notAvailable": "N/A"
+  },
+  "switch": "Change ranking",
+  "csv": {
+    "download": "Download CSV"
+  }
+}

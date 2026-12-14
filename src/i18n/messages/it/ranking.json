@@ -1,0 +1,64 @@
+{
+  "course": {
+    "label": "Corso",
+    "none": "Nessun corso selezionato",
+    "search": "Cerca un corso...",
+    "empty": "Nessun corso trovato"
+  },
+  "location": {
+    "label": "Sede",
+    "select": "Seleziona una sede...",
+    "search": "Cambia sede...",
+    "empty": "Nessuna sede trovata."
+  },
+  "studentId": {
+    "label": "Matricola",
+    "clear": "Cancella",
+    "recent": "Seleziona ricerca recente"
+  },
+  "columns": {
+    "position": "Posizione",
+    "merit": "Merito",
+    "course": "Corso",
+    "score": "Punteggio",
+    "enrollment": "Immatricolazione",
+    "enrollmentAllowed": "Consentita",
+    "enrollmentCourse": "Corso",
+    "ofa": "Ofa",
+    "sectionsResults": "Risultati singole sezioni",
+    "correctAnswers": "Risposte corrette",
+    "english": "Inglese",
+    "personalData": "Dati personali",
+    "studentIdHash": "Matricola (Hash)",
+    "birthDate": "Data di nascita"
+  },
+  "empty": {
+    "noResults": "La ricerca ha restituito nessun risultato",
+    "noRows": "La tabella di questo corso non contiene righe"
+  },
+  "pagination": {
+    "total": "Totale righe: {count}",
+    "pageSize": "Righe per pagina",
+    "page": "Pagina {page} di {total}",
+    "first": "Vai alla prima pagina",
+    "previous": "Vai alla pagina precedente",
+    "next": "Vai alla pagina successiva",
+    "last": "Vai all'ultima pagina"
+  },
+  "values": {
+    "yes": "Sì",
+    "no": "No"
+  },
+  "filter": {
+    "enrollable": "Immatricolabile",
+    "ofa": "OFA {name}",
+    "selected": "{count} selezionati",
+    "empty": "Nessun filtro trovato",
+    "clear": "Pulisci i filtri",
+    "notAvailable": "N/D"
+  },
+  "switch": "Cambia graduatoria",
+  "csv": {
+    "download": "Scarica CSV"
+  }
+}

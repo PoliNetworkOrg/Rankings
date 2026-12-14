@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useTranslations } from "use-intl"
 import { Removable } from "@/components/custom-ui/Removable"
 import { Button } from "@/components/ui/button"
 import {
@@ -26,6 +27,7 @@ type Props = {
 const courseLabel = (value: string) => capitaliseWords(value)
 
 export function CourseCombobox({ value, options, onChange }: Props) {
+  const t = useTranslations("ranking.course")
   const [open, setOpen] = useState(false)
   function handleSelect(value: string | null) {
     onChange(value)
@@ -36,7 +38,7 @@ export function CourseCombobox({ value, options, onChange }: Props) {
 
   return (
     <div className="flex items-center space-x-4">
-      <p className="text-sm">Corso</p>
+      <p className="text-sm">{t("label")}</p>
       {selected ? (
         <Removable onRemove={() => handleSelect(null)}>
           {courseLabel(selected)}
@@ -45,14 +47,14 @@ export function CourseCombobox({ value, options, onChange }: Props) {
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <Button variant="outline" className="h-9 justify-start">
-              Nessun corso selezionato
+              {t("none")}
             </Button>
           </PopoverTrigger>
           <PopoverContent className="p-0" side="bottom" align="start">
             <Command>
-              <CommandInput placeholder="Cerca un corso..." />
+              <CommandInput placeholder={t("search")} />
               <CommandList>
-                <CommandEmpty>Nessun corso trovato</CommandEmpty>
+                <CommandEmpty>{t("empty")}</CommandEmpty>
                 <CommandGroup>
                   <ScrollArea className={options.length > 7 ? "h-72" : ""}>
                     {options.map((course) => (

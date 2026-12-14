@@ -1,37 +1,47 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { useLocale, useTranslations } from "use-intl"
 import Page from "@/components/custom-ui/Page"
+import { polinetworkUrl } from "@/i18n/config"
+import { LINKS } from "@/utils/constants"
 
 export const Route = createFileRoute("/privacy")({
   component: RouteComponent,
 })
 
 function RouteComponent() {
+  const t = useTranslations("privacy")
+  const locale = useLocale()
+  const pages = LINKS.polinetworkPages
   return (
     <Page className="items-center">
       <div className="flex flex-col gap-8 p-8 text-justify">
-        <h2 className="text-center font-bold text-lg">Privacy</h2>
+        <h2 className="text-center font-bold text-lg">{t("title")}</h2>
         <div>
           <p>
-            La privacy è un valore <b>fondante</b> di{" "}
-            <a href="https://polinetwork.org">PoliNetwork</a>.
+            {t.rich("value", {
+              b: (chunks) => <b>{chunks}</b>,
+              link: (chunks) => (
+                <a href={polinetworkUrl(pages.home, locale)}>{chunks}</a>
+              ),
+            })}
           </p>
-          <p className="mt-4">
-            Questo sito non utilizza nessun tipo di cookie, né presenta forme di
-            pubblicità o tracciamento.{" "}
-          </p>
+          <p className="mt-4">{t("noCookies")}</p>
         </div>
         <hr className="my-4 opacity-20" />
         <div>
           <p>
-            Potete in ogni caso consultare il nostro sito e la nostra raccolta
-            di informative privacy a{" "}
-            <a href="https://polinetwork.org/learnmore/privacy">questo link</a>.
+            {t.rich("policies", {
+              link: (chunks) => (
+                <a href={polinetworkUrl(pages.privacy, locale)}>{chunks}</a>
+              ),
+            })}
           </p>
           <p className="mt-4">
-            Se avete ulteriori dubbi{" "}
-            <a href="https://polinetwork.org/learnmore/contacts/">
-              contattateci!
-            </a>
+            {t.rich("questions", {
+              link: (chunks) => (
+                <a href={polinetworkUrl(pages.contacts, locale)}>{chunks}</a>
+              ),
+            })}
           </p>
         </div>
       </div>

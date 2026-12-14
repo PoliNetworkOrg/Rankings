@@ -1,0 +1,18 @@
+{
+  "Architettura": {
+    "name": "Architecture",
+    "description": "Architectural and spatial design"
+  },
+  "Design": {
+    "name": "Design",
+    "description": "Interiors, industrial product, communication and fashion"
+  },
+  "Ingegneria": {
+    "name": "Engineering",
+    "description": "Engineering sciences and technologies"
+  },
+  "Urbanistica": {
+    "name": "Urban Planning",
+    "description": "Urban and regional planning"
+  }
+}

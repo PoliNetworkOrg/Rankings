@@ -4,7 +4,7 @@ import {
   LuInfo,
   LuTriangleAlert,
 } from "react-icons/lu"
-import { capitaliseWords } from "@/utils/strings/capitalisation"
+import { useTranslations } from "use-intl"
 import type { Level } from "@/utils/types/alert"
 import { cn } from "@/utils/ui"
 
@@ -19,6 +19,7 @@ export default function Alert({
   level,
   ...props
 }: Props) {
+  const t = useTranslations("common.alert")
   return (
     <div
       className={cn(
@@ -30,7 +31,7 @@ export default function Alert({
     >
       <div>{GetIcon(level)}</div>
       <div>
-        <p className="pb-2 font-bold text-lg">{capitaliseWords(level)}</p>
+        <p className="pb-2 font-bold text-lg">{t(level)}</p>
         <div>{children}</div>
       </div>
     </div>

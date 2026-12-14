@@ -2,6 +2,7 @@ import type { Table } from "@tanstack/react-table"
 import { useState } from "react"
 import { LuCircleX } from "react-icons/lu"
 import { MdDownload } from "react-icons/md"
+import { useTranslations } from "use-intl"
 import { Removable } from "@/components/custom-ui/Removable"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -21,6 +22,8 @@ export function Toolbar({ has, onCsvClick, table }: Props) {
   "use no memo"
   // react-compiler is not compatible at the moment, it causes UI to not rerender
   // when table/filter state changes
+  const t = useTranslations("ranking")
+  const enrollOptions = enrollAllowedOpts(t)
   const idCol = table.getColumn("id")
   const canEnrollCol = table.getColumn("canEnroll")
   const ofaCols = table
@@ -53,7 +56,7 @@ export function Toolbar({ has, onCsvClick, table }: Props) {
     <div className="flex w-full flex-wrap items-start justify-start gap-6 max-2xs:flex-col">
       {has.id && idCol && (
         <div className="flex flex-row items-center gap-x-4 gap-y-1">
-          <p className="self-center text-sm">Matricola</p>
+          <p className="self-center text-sm">{t("studentId.label")}</p>
           {matricolaFilterSubmitted &&
           table.getFilteredRowModel().rows.length !== 0 ? (
             <Removable onRemove={reset} className="justify-between">
@@ -90,13 +93,13 @@ export function Toolbar({ has, onCsvClick, table }: Props) {
                     onClick={reset}
                   >
                     <LuCircleX className="h-5 w-5" />
-                    <span className="sr-only">Clear</span>
+                    <span className="sr-only">{t("studentId.clear")}</span>
                   </Button>
                 )}
               </form>
               {savedId && (
                 <Button
-                  aria-label="Seleziona ricerca recente"
+                  aria-label={t("studentId.recent")}
                   variant="outline"
                   className="whitespace-nowrap text-center"
                   onClick={async () => {
@@ -115,8 +118,8 @@ export function Toolbar({ has, onCsvClick, table }: Props) {
         {has.canEnroll && canEnrollCol && (
           <FilterBtn
             column={canEnrollCol}
-            title="Immatricolabile"
-            options={enrollAllowedOpts}
+            title={t("filter.enrollable")}
+            options={enrollOptions}
           />
         )}
         {has.ofa &&
@@ -124,8 +127,10 @@ export function Toolbar({ has, onCsvClick, table }: Props) {
             <FilterBtn
               key={col.id}
               column={col}
-              title={`OFA ${col.id.slice(OFA_COLUMN_PREFIX.length)}`}
-              options={enrollAllowedOpts}
+              title={t("filter.ofa", {
+                name: col.id.slice(OFA_COLUMN_PREFIX.length),
+              })}
+              options={enrollOptions}
             />
           ))}
       </div>
@@ -136,7 +141,7 @@ export function Toolbar({ has, onCsvClick, table }: Props) {
           onClick={onCsvClick}
         >
           <MdDownload size={20} />
-          <span className="max-sm:sr-only">Scarica CSV</span>
+          <span className="max-sm:sr-only">{t("csv.download")}</span>
         </Button>
       </div>
     </div>

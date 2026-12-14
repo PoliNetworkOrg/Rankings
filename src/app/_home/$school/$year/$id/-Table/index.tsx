@@ -10,6 +10,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table"
 import { useState } from "react"
+import { useTranslations } from "use-intl"
 import {
   TableBody,
   TableCell,
@@ -55,10 +56,11 @@ type ColumnVisibility = {
 }
 
 export default function Table({ table: _table, csvFilename }: TableProps) {
+  const t = useTranslations("ranking")
   const has = makeHas(_table)
   const [columnVisibility, setColumnVisibility] =
     useState<ColumnVisibility>(has)
-  const columns = getColumns(_table)
+  const columns = getColumns(_table, t)
   const [pagination, setPagination] = useState<PaginationState>({
     pageSize: 15,
     pageIndex: 0,
@@ -149,8 +151,8 @@ export default function Table({ table: _table, csvFilename }: TableProps) {
                     className="h-24 text-center"
                   >
                     {_table.length > 0
-                      ? "La ricerca ha restituito nessun risultato"
-                      : "La tabella di questo corso non contiene righe"}
+                      ? t("empty.noResults")
+                      : t("empty.noRows")}
                   </TableCell>
                 </TableRow>
               )}

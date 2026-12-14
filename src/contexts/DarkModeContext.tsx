@@ -1,5 +1,6 @@
-import { createContext, useEffect, useState } from "react"
+import { createContext, useEffect, useEffectEvent, useState } from "react"
 import { toast } from "sonner"
+import { useTranslations } from "use-intl"
 import { LOCAL_STORAGE } from "@/utils/constants"
 
 export interface IDarkModeContext {
@@ -45,18 +46,23 @@ function updateDOMWithTheme(isDarkMode: boolean): void {
 }
 
 export function DarkModeProvider({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("header.theme")
   const [isDarkMode, setIsDarkMode] = useState(getInitialValue())
   const toggleDarkMode = () => setIsDarkMode((value) => !value)
+
+  // Reads the message in the current language without running again when only the language changes
+  const warnLightMode = useEffectEvent(() =>
+    toast.warning(t("lightExperimental"), {
+      id: "light-mode-warn",
+      duration: 10000,
+    })
+  )
 
   useEffect(() => {
     updateDOMWithTheme(isDarkMode)
     localStorage.setItem(LOCAL_STORAGE.darkMode, JSON.stringify(isDarkMode))
 
-    if (!isDarkMode)
-      toast.warning("Light mode is experimental, expect issues", {
-        id: "light-mode-warn",
-        duration: 10000,
-      })
+    if (!isDarkMode) warnLightMode()
     else toast.dismiss("light-mode-warn")
   }, [isDarkMode])
 
